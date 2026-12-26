@@ -1,0 +1,47 @@
+python 06/run.py 1 --no-lower --no-limits --latency 1 --task belt
+give_up：抓起红色积木：闭合以后夹爪的宽度是 24.9 mm，两指之间没有夹着物体，已经重试 2 次
+失败：红色积木不在绿色积木上
+
+python 06/run.py 1 --no-lower --latency 1 --task belt
+give_up：抓起红色积木：重新定位了 3 次，到用的时候它的位置都已经作废（取得以后过了 1 秒，超过了 0.5 秒的时效）
+失败：红色积木不在绿色积木上
+
+python 06/run.py 1 --latency 1 --task belt
+done：各个阶段都已完成
+成功：红色积木稳定地放在绿色积木上
+
+python 06/run.py 3 --stall 30 --valid 1 --task belt
+give_up：抓起红色积木：抓不了红色积木：机械臂无法到达这块积木现在的位置
+失败：红色积木不在绿色积木上
+
+python 06/run.py 1 --speed 0.25 --late 30 --task belt
+done：各个阶段都已完成
+成功：红色积木稳定地放在绿色积木上
+
+python 06/run.py 1 --speed 0.25 --late 30 --max-age 10 --task belt
+done：各个阶段都已完成
+成功：红色积木稳定地放在绿色积木上
+
+python 06/run.py 3 --cancel 1 --task belt
+cancelled：收到了取消的请求
+失败：红色积木不在绿色积木上
+
+python run.py --robot so101 --task belt --record 06/recorded/belt-seed-3.jsonl
+done：红色积木已成功放置在绿色积木之上，机械臂已收回。
+成功：红色积木稳定地放在绿色积木上
+
+python run.py --robot so101 --task belt --latency 1 --without lower
+give_up：抓起红色积木：重新定位了 3 次，到用的时候它的位置都已经作废（取得以后过了 1 秒，超过了 0.5 秒的时效）
+失败：红色积木不在绿色积木上
+
+python run.py --robot so101 --task belt --seed 0 --latency 1
+done：各个阶段都已完成
+成功：红色积木稳定地放在绿色积木上
+
+python run.py --robot so101 --task stack --record 04/recorded/seed-16.jsonl --without confirm
+done：已把红色积木放到绿色积木上面并收回机械臂
+失败：红色积木不在绿色积木上
+
+python run.py --robot so101 --task stack --record 04/recorded/seed-16.jsonl
+done：已把红色积木放到绿色积木上。
+成功：红色积木稳定地放在绿色积木上
